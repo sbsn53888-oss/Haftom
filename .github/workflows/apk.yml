@@ -2491,8 +2491,10 @@ jobs:
           IMG
           # پایه‌های دیگر عکس عنوان خودشان را از مخزن برمی‌دارند
           if [ "$LOW" != nemune ]; then
+            command -v cwebp >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq webp >/dev/null; }
             for f in header header_light; do
-              curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$f.png" -o src/main/assets/$f.webp || { echo "::error::Upload $f.png to this repo"; exit 1; }
+              curl -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main/$f.png" -o $f.png || { echo "::error::Upload $f.png to this repo"; exit 1; }
+              cwebp -quiet -q 78 -resize 1080 0 $f.png -o src/main/assets/$f.webp
             done
           fi
           cat > settings.gradle <<'EOF'
@@ -2505,7 +2507,7 @@ jobs:
           android {
             namespace 'ir.darsnameh.app'
             compileSdk 35
-            defaultConfig { applicationId '__APPID__'; minSdk 24; targetSdk 34; versionCode((System.getenv('GITHUB_RUN_NUMBER') as int) + 100); versionName '6.2' }
+            defaultConfig { applicationId '__APPID__'; minSdk 24; targetSdk 34; versionCode((System.getenv('GITHUB_RUN_NUMBER') as int) + 100); versionName '6.3' }
             signingConfigs { debug { storeFile file('key.jks'); storePassword 'android'; keyAlias 'app'; keyPassword 'android' } }
             buildTypes { release { signingConfig signingConfigs.debug } }
             lint { checkReleaseBuilds false }
