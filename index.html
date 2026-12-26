@@ -46,7 +46,7 @@ body,#q,button,input,textarea,dialog,.editor{background:#000;color:#fff}
 <button id="fab" aria-label="ویرایش">✎</button>
 <dialog><form method="dialog"><label></label><div id="field"></div><button value="ok">تأیید</button> <button value="no" formnovalidate>انصراف</button></form></dialog>
 <script>
-const TITLE = ({haftom: 'هفتم یار', hashtom: 'هشتم یار', nohom: 'نهم یار'})[location.pathname.split('/')[1]] || 'دهم یار';
+const TITLE = ({haftom: 'هفتم یار', hashtom: 'هشتم یار', nohom: 'نهم یار'})[(location.pathname.split('/')[1] || '').toLowerCase()] || 'دهم یار';
 document.title = TITLE;
 const $ = s => document.querySelector(s);
 const main = $('main'), fab = $('#fab');
